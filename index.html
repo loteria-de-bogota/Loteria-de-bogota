@@ -149,8 +149,8 @@ header{background:linear-gradient(135deg,#fff 0%,#f5f9ff 70%,#fff 100%);color:#1
     
     <div class="clock"><span id="live-date">Cargando fecha…</span><strong id="live-time">--:--:--</strong><span>Hora de Colombia · Bogotá</span></div>
     <div class="draw-countdowns" aria-label="Cuenta regresiva de los sorteos">
-      <div class="draw-clock"><span class="draw-name">PRIMER ANTICIPO</span><span class="draw-date">Jueves 26 de noviembre · 11:15 p. m.</span><div class="draw-time" id="countdown-advance"><span class="time-unit"><strong>--</strong><small>Días</small></span><span class="time-unit"><strong>--</strong><small>Horas</small></span><span class="time-unit"><strong>--</strong><small>Min</small></span><span class="time-unit"><strong>--</strong><small>Seg</small></span></div></div>
-      <div class="draw-clock"><span class="draw-name">PREMIO MAYOR</span><span class="draw-date">Sábado 28 de noviembre · 11:15 p. m.</span><div class="draw-time" id="countdown-grand"><span class="time-unit"><strong>--</strong><small>Días</small></span><span class="time-unit"><strong>--</strong><small>Horas</small></span><span class="time-unit"><strong>--</strong><small>Min</small></span><span class="time-unit"><strong>--</strong><small>Seg</small></span></div></div>
+      <div class="draw-clock"><span class="draw-name">PRIMER ANTICIPO</span><span class="draw-date">Jueves 3 de diciembre · 11:15 p. m.</span><div class="draw-time" id="countdown-advance"><span class="time-unit"><strong>--</strong><small>Días</small></span><span class="time-unit"><strong>--</strong><small>Horas</small></span><span class="time-unit"><strong>--</strong><small>Min</small></span><span class="time-unit"><strong>--</strong><small>Seg</small></span></div></div>
+      <div class="draw-clock"><span class="draw-name">PREMIO MAYOR · ÚLTIMA OPORTUNIDAD</span><span class="draw-date">Sábado 5 de diciembre · 11:15 p. m.</span><div class="draw-time" id="countdown-grand"><span class="time-unit"><strong>--</strong><small>Días</small></span><span class="time-unit"><strong>--</strong><small>Horas</small></span><span class="time-unit"><strong>--</strong><small>Min</small></span><span class="time-unit"><strong>--</strong><small>Seg</small></span></div></div>
     </div>
   </section>
 </div></header>
@@ -171,7 +171,7 @@ header{background:linear-gradient(135deg,#fff 0%,#f5f9ff 70%,#fff 100%);color:#1
     </div>
   </section>
   <section class="panel">
-    <h2>Escoge tu número y apártalo</h2><p class="muted"><strong>1. Escoge</strong> uno o varios números en los cuadritos. <strong>2. Apártalos</strong> con el botón de abajo. <strong>3. Paga</strong> por Nequi o Daviplata. <strong>4. Envía el comprobante por WhatsApp</strong> para solicitar la confirmación.</p>
+    <h2>Escoge tu número y apártalo</h2><p class="muted"><strong>1. Escoge</strong> uno o varios números en los cuadritos. <strong>2. Apártalos</strong> con el botón de abajo. <strong>3. Paga</strong> por Nequi o Bre-B. <strong>4. Envía el comprobante por WhatsApp</strong> para solicitar la confirmación.</p>
     <div class="legend"><span><i class="dot" style="background:#fffdf7;border:1px solid #cdbb8c"></i>Disponible</span><span><i class="dot" style="background:#171717"></i>Tu selección</span><span><i class="dot" style="background:#f7dddd;border:1px solid #e7b5b8"></i>Vendido (incluye apartados)</span></div>
     <div class="ticket-stats" aria-live="polite"><div class="ticket-stat available"><strong id="available-count">—</strong><span>DISPONIBLES</span></div><div class="ticket-stat occupied"><strong id="occupied-count">—</strong><span>VENDIDOS</span></div></div>
     <div class="sales-progress"><div class="progress-head"><span>Ocupación mostrada (modo de prueba)</span><strong id="occupancy-percent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="occupancy-bar"></div></div><div class="progress-note"><strong>SIMULACIÓN:</strong> se muestran hasta 7.000 números como ocupados para probar la página. Los números simulados no son ventas ni apartados reales y no se guardan en Supabase. La disponibilidad real debe verificarse en la base de datos.</div></div>
@@ -259,7 +259,7 @@ function updateClock(){const now=new Date();document.getElementById('live-date')
 updateClock();setInterval(updateClock,1000);
 
 // Fechas fijadas en hora de Colombia (UTC-5): 11:15 p. m.
-const drawTargets={advance:Date.UTC(2026,10,27,4,15,0),grand:Date.UTC(2026,10,29,4,15,0)};
+const drawTargets={advance:Date.UTC(2026,11,4,4,15,0),grand:Date.UTC(2026,11,6,4,15,0)};
 function updateCountdown(id,target){const el=document.getElementById(id);let ms=Math.max(0,target-Date.now());const d=Math.floor(ms/86400000);ms%=86400000;const h=Math.floor(ms/3600000);ms%=3600000;const m=Math.floor(ms/60000);const sec=Math.floor(ms%60000/1000);const vals=[d,h,m,sec];el.querySelectorAll('strong').forEach((node,i)=>node.textContent=String(vals[i]).padStart(2,'0'));if(target<=Date.now())el.innerHTML='<span class="time-unit" style="min-width:100%"><strong>¡Llegó el momento del sorteo!</strong></span>'}
 function updateCountdowns(){updateCountdown('countdown-advance',drawTargets.advance);updateCountdown('countdown-grand',drawTargets.grand)}
 updateCountdowns();setInterval(updateCountdowns,1000);
@@ -301,7 +301,7 @@ let chosenPaymentMethod=null;
 const paymentModal=document.querySelector('#payment-method-modal');
 const modalDetail=document.querySelector('#payment-modal-detail');
 const modalContinue=document.querySelector('#payment-modal-continue');
-const modalPaymentInfo={nequi:{name:'Nequi',number:'3248448958'},breb:{name:'BRE-B',number:'3248448958'}};
+const modalPaymentInfo={nequi:{name:'Nequi',number:'3011882920'},breb:{name:'BRE-B',number:'3011882920'}};
 document.querySelector('#request').onclick=()=>{
   const first=document.querySelector('#first-name').value.trim(),last=document.querySelector('#last-name').value.trim(),doc=document.querySelector('#document-id').value.trim(),consent=document.querySelector('#data-consent').checked;
   if(!first||!last||!doc||!consent){alert('Completa nombre, apellido y cédula, y autoriza el uso de tus datos para continuar.');return;}
@@ -358,7 +358,7 @@ document.querySelector('#paid').onclick=async()=>{
 };
 
 const paymentDetails=document.querySelector('#payment-details');
-const paymentMethods={nequi:{name:'Nequi',detail:'3248448958'},breb:{name:'BRE-B',detail:'3248448958'}};
+const paymentMethods={nequi:{name:'Nequi',detail:'3011882920'},breb:{name:'BRE-B',detail:'3011882920'}};
 document.querySelectorAll('.pay-choice').forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('.pay-choice').forEach(item=>{item.classList.remove('active');item.setAttribute('aria-pressed','false')});
   button.classList.add('active');button.setAttribute('aria-pressed','true');
